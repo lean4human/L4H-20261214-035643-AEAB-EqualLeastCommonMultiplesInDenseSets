@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "对每个实数 $\\varepsilon>0$",
+      "id": "positive-density",
+      "lean_fragment": "∀ (ε : ℝ), 0 < ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在非负整数 $N_0$，使得当 $N>N_0$ 时",
+      "id": "uniform-threshold",
+      "lean_fragment": "∃ N₀ : ℕ, ∀ (N : ℕ), N₀ < N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every set $A\\subseteq\\{1,\\ldots,N\\}$",
+      "id": "set-domain",
+      "lean_fragment": "∀ (A : Finset ℕ), A ⊆ Finset.Icc 1 N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "每个满足 $|A|\\ge \\varepsilon N$ 的集合",
+      "id": "cardinality-density",
+      "lean_fragment": "ε * (N : ℝ) ≤ (A.card : ℝ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "contains three distinct elements $a,b,c$",
+      "id": "distinct-witnesses",
+      "lean_fragment": "∃ a b c : ℕ,\n        a ∈ A ∧ b ∈ A ∧ c ∈ A ∧\n        a ≠ b ∧ b ≠ c ∧ a ≠ c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{lcm}(a,b)=\\operatorname{lcm}(b,c)=\\operatorname{lcm}(a,c)",
+      "id": "equal-lcm",
+      "lean_fragment": "Nat.lcm a b = Nat.lcm b c ∧ Nat.lcm b c = Nat.lcm a c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1c2f3f8933d1fb4824a037381db7a3128056a092",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the order of the density and threshold quantifiers explicit and spells out membership, distinctness, and equality of the three pairwise least common multiples.",
+      "credit": "Paul Erdős posed the question in 1964. The Formal Conjectures Authors transcribed the statement into Lean. Shouqiao Wang gave the affirmative answer through a sublinear bound and formalized it in Lean.",
+      "motivation": "A set can occupy a fixed fraction of the first positive integers and still have an uneven divisibility structure. Erdős asked whether positive density alone eventually forces three elements whose pairwise least common multiples all agree.",
+      "statement": "Does every fixed positive density force a triple of distinct integers with equal pairwise least common multiples? More precisely, for every real $\\varepsilon>0$, does there exist a nonnegative integer $N_0$ such that, whenever $N>N_0$, every set $A\\subseteq\\{1,\\ldots,N\\}$ with $|A|\\ge \\varepsilon N$ contains three distinct elements $a,b,c$ satisfying the following equality?\n$$\n\\operatorname{lcm}(a,b)=\\operatorname{lcm}(b,c)=\\operatorname{lcm}(a,c)\n$$",
+      "title": "Erdős Problem 536 on equal least common multiples in dense sets"
+    },
+    "zh": {
+      "contribution": "冻结目标写明先固定正密度再选择统一阈值，并逐项表达三个见证的成员身份、两两互异及三对最小公倍数的等式。",
+      "credit": "Paul Erdős 于 1964 年提出此问。Formal Conjectures 作者组将题意转写为 Lean 命题。Shouqiao Wang 给出次线性上界，据此肯定地回答原问，并给出 Lean 形式化。",
+      "motivation": "一个集合即使占前若干正整数的固定比例，也可能有不均匀的整除结构。Erdős 问的是，单凭正密度能否在规模充分大时保证存在两两最小公倍数都相等的三个元素。",
+      "statement": "任意固定的正密度是否足以保证集合中存在三个互不相同的整数，它们两两的最小公倍数都相等？具体来说，对每个实数 $\\varepsilon>0$，是否存在非负整数 $N_0$，使得当 $N>N_0$ 时，每个满足 $|A|\\ge \\varepsilon N$ 的集合 $A\\subseteq\\{1,\\ldots,N\\}$ 都含有三个互不相同的元素 $a,b,c$，使下列等式成立？\n$$\n\\operatorname{lcm}(a,b)=\\operatorname{lcm}(b,c)=\\operatorname{lcm}(a,c)\n$$",
+      "title": "稠密整数集中两两最小公倍数相等的三元组（Erdős 第 536 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-035643-AEAB-EqualLeastCommonMultiplesInDenseSets",
+  "review_scope": {
+    "boundary_cases": "规模必须严格超过阈值，区间包含两端，达到密度下界的集合也适用。当 ε 为一时只有完整区间满足密度条件。",
+    "correspondence": {
+      "conclusion": "集合内存在同一组三个两两互异的成员，三对最小公倍数相同。冻结命题取原问所询问的肯定方向。",
+      "correspondence": "升序枚举给出集合和序列之间的对应。两个相邻的最小公倍数等式刻画三值相等。严格阈值与自然数上的最终成立可互换。",
+      "definitions": "原文的正整数严格递增序列对应自然数闭区间的有限子集。其长度对应有限集基数，最小公倍数对应 Nat.lcm。",
+      "hypotheses": "对每个正实数 ε 先选择 N₀，再对每个 N > N₀ 和每个闭区间子集 A，在实数中比较 εN 与 A.card。",
+      "reviewer": "site-review-Nm1xr3YaABGDsxd2RhQdAQoYtke24LQqVDKvNRZGr6Q",
+      "scope": "固定范围为 1964 年三元正密度问题，等价于最大避三元组集合的基数除以区间规模趋于零。精细增长估计与四元及更高元情形各有独立的验收命题。",
+      "source_statement": "Paul Erdős，《On a problem in elementary number theory and a combinatorial problem》，1964 年第 18 卷第 88 期，印本第 646 页最后一个数学段落。该段询问任意正密度的三元最小公倍数命题。"
+    },
+    "dependencies": "冻结目标依赖 Mathlib 的实数、自然数、有限闭区间、有限集基数和最小公倍数。外部解答通过 Wang 的次线性和正密度等价定理对应这一命题。",
+    "domains": "密度 ε 在实数中量化。阈值、规模和元素都是自然数。所有集合与见证由区间包含关系限制为正整数。",
+    "nonvacuity": "任何至多为一的正密度在任意正整数规模上都有可行集合。完整区间在规模至少为十五时含见证 6、10、15。",
+    "preparer": "site-publication-1c2f3f8933d1fb4824a037381db7a3128056a092",
+    "reviewer": "site-review-Nm1xr3YaABGDsxd2RhQdAQoYtke24LQqVDKvNRZGr6Q",
+    "source_sha256": "d6adcfd70cca5c72cebb1618171d168a8cf34583d9d2d8bdca28e2f107331513",
+    "target_digest": "b62ed1f1d8935d6cc40cb1a05e8d5e08c79e67d3a6c8941b938abdbe44f9d9f5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 646, final mathematical paragraph, on triples with equal pairwise least common multiples.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the three-element question in 1964 and restated it in 1970, 1973, and at West Coast Number Theory in 1991. The Formal Conjectures Authors transcribed the three-element statement into Lean.",
+    "revision": "1c2f3f8933d1fb4824a037381db7a3128056a092",
+    "sha256": "d6adcfd70cca5c72cebb1618171d168a8cf34583d9d2d8bdca28e2f107331513"
+  },
+  "source_digest": "d6adcfd70cca5c72cebb1618171d168a8cf34583d9d2d8bdca28e2f107331513",
+  "sources": {
+    "README.md": {
+      "sha256": "d6adcfd70cca5c72cebb1618171d168a8cf34583d9d2d8bdca28e2f107331513"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (ε : ℝ), 0 < ε →\n  ∃ N₀ : ℕ, ∀ (N : ℕ), N₀ < N →\n    ∀ (A : Finset ℕ), A ⊆ Finset.Icc 1 N →\n      ε * (N : ℝ) ≤ (A.card : ℝ) →\n      ∃ a b c : ℕ,\n        a ∈ A ∧ b ∈ A ∧ c ∈ A ∧\n        a ≠ b ∧ b ≠ c ∧ a ≠ c ∧\n        Nat.lcm a b = Nat.lcm b c ∧ Nat.lcm b c = Nat.lcm a c\n)\n",
+    "state": "preparing",
+    "target_digest": "b62ed1f1d8935d6cc40cb1a05e8d5e08c79e67d3a6c8941b938abdbe44f9d9f5"
+  },
+  "target_id": "proposition"
+}

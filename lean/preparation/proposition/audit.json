@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "ε 等于一时完整区间仍满足密度条件。ε 大于一时基数至多为 N，密度前提无法成立。",
+      "clause": "positive-density",
+      "conclusion": "对每一个正实数密度，都要求找到使三元组结论最终对所有合格集合成立的阈值。",
+      "definitions": "α 是 1964 年原文的密度参数。中英文都以 ε 表示同一个实数比例。",
+      "dependencies": "Lean 在 ℝ 中进行正性、乘法与大小比较。自然数 N 和有限集基数在密度不等式中强制转换为实数。",
+      "hypotheses": "零和负数由 0 < ε 排除。大于一的 ε 可保留在全称量化中。",
+      "nonvacuity": "取 ε 为二分之一且 N 为任意充分大的正整数，完整区间的 N 个元素满足密度条件。",
+      "quantifiers": "全称量化覆盖每个正实数密度 ε，并先固定 ε，再选择依赖它的自然数阈值。",
+      "scope_and_credit": "Erdős 印本第 646 页末段写明对每个 α 大于零。原文说 α 接近一时容易成立，所问覆盖全部正密度。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N 等于 N₀ 时没有结论要求。从某个 M 起 N ≥ M 的外部表述可取 N₀ = M，反向可取 M = N₀ + 1。",
+      "clause": "uniform-threshold",
+      "conclusion": "同一个阈值确保任意超过它的 N 都进入统一的集合密度蕴涵，见证可随 N 和 A 变化。",
+      "definitions": "N₀ 取自然数。原文 n₀(α) 可向上取整并提高到非负整数，仍给出等价的最终成立条件。",
+      "dependencies": "使用自然数的离散序。Wang 固定声明中的自然数 atTop 经最终下界与严格阈值的互换给出同一条件。",
+      "hypotheses": "严格比较 N₀ < N 对应原文 n > n₀(α)。N₀ 非负时该前提也给出 N 至少为一。",
+      "nonvacuity": "任何自然数阈值之后还有任意大的 N，且正整数完整区间在这些规模上满足密度一。",
+      "quantifiers": "阈值的存在量词位于 ε 的前提之后、N 和 A 的全称量词之前，因而对后续所有规模及子集统一适用。",
+      "scope_and_credit": "原文 n₀(α) 说明阈值按密度选定。1973 年及 1991 年重述也把 n₀ 写成密度常数的函数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一与 N 允许入集。自然数零由区间下界排除，N 为零则在阈值条件处已排除。",
+      "clause": "set-domain",
+      "conclusion": "每个同时满足区间包含和实数密度下界的子集，都必须在自身内部提供见证。",
+      "definitions": "Finset.Icc 1 N 是自然数有限闭区间。原文的严格递增序列与这个区间的有限子集按升序枚举彼此对应。",
+      "dependencies": "Finset 的包含关系、闭区间、成员关系与基数落实为 Mathlib 中的定义。严格升序保证序列长度等于有限集基数。",
+      "hypotheses": "集合中的每个元素都至少为一且至多为 N，成员身份和基数均按有限集解释。",
+      "nonvacuity": "完整区间本身是允许的 A，并有恰好 N 个元素。定理也量化它的每一个合格真子集。",
+      "quantifiers": "对每个已超过阈值的 N 量化所有满足区间包含关系的有限集 A。",
+      "scope_and_credit": "1964 年印本明确写 1 ≤ a₁ < ⋯ < aₗ ≤ n。1973 年印本和 1991 年会议按各自的端点措辞提供后续重述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恰好等于 εN 时仍需给出见证。N 正且 ε 正时，空集的基数零达不到下界。",
+      "clause": "cardinality-density",
+      "conclusion": "达到该基数下界的所有集合都进入三元见证结论。每个合格集合可以选择不同的见证。",
+      "definitions": "A.card 是集合元素个数，对应原严格递增序列的长度 l。积 εN 和比较的两端都在实数中解释。",
+      "dependencies": "严格递增序列与有限集的基数相同。比较在 ℝ 中进行，避免把 εN 当作自然数去取整。",
+      "hypotheses": "密度用非严格下界 |A| ≥ εN。Lean 以 ≤ 书写同一关系，保留相等的边界情况。",
+      "nonvacuity": "取 ε 为二分之一、N 为偶数并超过阈值，区间的前 N/2 个元素组成达到等号的合格集合。",
+      "quantifiers": "在固定正实数 ε 和充分大的 N 后，对每一个区间子集 A 检查这一蕴涵的密度前提。",
+      "scope_and_credit": "原问使用 l ≥ αn。1991 年用严格门槛 k > cn。对任意正密度的全称命题可用较小的正密度参数恢复非严格版本。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若两个名字指同一个元素，至少一条不等式失败。小于三个元素的集合无法提供见证。",
+      "clause": "distinct-witnesses",
+      "conclusion": "必须同时找到同一个集合内的三个两两不同的元素，再对这三个见证施加最小公倍数等式。",
+      "definitions": "三个成员关系把见证限制在 A，三个不等式给出两两互异。它们等价于三元列举有限集的基数为三。",
+      "dependencies": "Wang 的 IsLcmTriangle 以及 Formal Conjectures 的陈述均用三元列举集合的基数等于三表达互异。",
+      "hypotheses": "A 先满足正整数闭区间包含关系和密度下界。找到的三个见证继承相同的正整数区间。",
+      "nonvacuity": "完整区间在 N 至少为十五时含有 6、10、15，三者互异且三个最小公倍数均为 30。单个实例用于核对见证的解释。",
+      "quantifiers": "三个自然数见证在给定密度、规模及合格集合之后作存在量化，可以按该集合选取。",
+      "scope_and_credit": "原文在严格递增序列中索取 three a’s。1970 年印本第 124 页的四元反例说明不能把三元见证推广到任意元数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "共同最小公倍数允许超过 N。例如在区间一到十五内，6、10、15 的共同值为 30。",
+      "clause": "equal-lcm",
+      "conclusion": "三对最小公倍数的数值相同，正面证明该命题回答是。证明整条命题的否定回答否。",
+      "definitions": "Nat.lcm 是自然数的最小公倍数。传递性给出首项等于末项，交换性使任意一对的书写顺序无关。",
+      "dependencies": "此处使用 Mathlib 的 Nat.lcm 及等式传递性。Wang 的 Definitions.lean 中 IsLcmTriangle 采用同一对等式。",
+      "hypotheses": "三个元素已经由前序合取保证两两互异并属于 A。等式的公倍数值无需是 A 中的元素。",
+      "nonvacuity": "等式对不同元素有满足的实例，也会排除某些互异三元组。例如 2、3、5 的三对最小公倍数分别为 6、15、10。",
+      "quantifiers": "这两条等式作用于在一个合格集合中选出的同一组三个见证，覆盖该组三个无序对。",
+      "scope_and_credit": "Erdős 原问要求最小公倍数数值相等。它蕴含 1991 年 Pomerance 单列的素因子集合相等问题。1973 年另问的素数倍数表示具有不同条件。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e0fe5857a8cb3c917991c3030768f86885535b79cd6aafe92b499c3f09a3d9b9",
+  "repository": "lean4human/L4H-20261214-035643-AEAB-EqualLeastCommonMultiplesInDenseSets",
+  "reviewer_operation": "site-review-Nm1xr3YaABGDsxd2RhQdAQoYtke24LQqVDKvNRZGr6Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核读 1964 年冻结 PDF 第 3 页的印本第 646 页末段。原文分别写出每个 α 大于零、n 大于依赖 α 的阈值、闭区间内严格递增的任意序列及长度 l 至少为 αn，随后询问三个不同成员的两两最小公倍数是否相等。双语正文和 Lean 逐项对应这些条件，故证明或否证整条目标都能回答该版原问。第 536 题的现代索引另问极值函数的增长估计。Wang 的次线性结果完整回答本项所固定的三元原问。",
+  "source_digest": "d6adcfd70cca5c72cebb1618171d168a8cf34583d9d2d8bdca28e2f107331513",
+  "target_id": "proposition"
+}
